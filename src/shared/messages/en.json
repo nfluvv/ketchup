@@ -128,6 +128,7 @@
     "days": "days",
     "statsSub": "View statistics",
     "learnedWords": "Words learned",
+    "statusLifetime": "Lifetime",
     "errors": {
       "unauthorized": "Please sign in",
       "invalidProduct": "Plan is unavailable",

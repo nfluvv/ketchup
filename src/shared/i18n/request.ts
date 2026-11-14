@@ -15,5 +15,10 @@ export default getRequestConfig(async ({ requestLocale }) => {
   return {
     locale,
     messages: (await import(`../messages/${locale}.json`)).default,
+    formats: {
+      dateTime: {
+        short: { day: "2-digit", month: "2-digit", year: "2-digit" },
+      },
+    },
   }
 })

@@ -2,6 +2,8 @@ import type { Order, Prisma } from "@prisma/client"
 
 type Fulfill = (tx: Prisma.TransactionClient, order: Order) => Promise<void>
 
+export const LIFETIME_DAYS = 36500
+
 const grantPremium =
   (days: number): Fulfill =>
   async (tx, order) => {
@@ -37,7 +39,7 @@ export const PRODUCTS = {
     title: "Lifetime Premium",
     description: "Permanent access to all Ketchup+ features forever",
     stars: 799,
-    fulfill: grantPremium(36500),
+    fulfill: grantPremium(LIFETIME_DAYS),
   },
 } satisfies Record<
   string,

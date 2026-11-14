@@ -8,11 +8,10 @@ import { SettingsRow } from "@/shared/client/ui"
 type PremiumRowProps = {
   premiumUntil: Date | string | null
   active: boolean
+  lifetime: boolean
 }
 
-const DATE_FORMAT = { day: "2-digit", month: "2-digit", year: "2-digit" } as const
-
-export function PremiumRow({ premiumUntil, active }: PremiumRowProps) {
+export function PremiumRow({ premiumUntil, active, lifetime }: PremiumRowProps) {
   const t = useTranslations("profile")
   const format = useFormatter()
   const until = premiumUntil ? new Date(premiumUntil) : null
@@ -21,11 +20,13 @@ export function PremiumRow({ premiumUntil, active }: PremiumRowProps) {
     <SettingsRow
       icon={<Crown className="size-5" />}
       label={t("subscription")}
-      href={active ? undefined : "/profile/paywall"}
+      href={lifetime ? undefined : "/profile/paywall"}
       value={
-        active && until ? (
+        lifetime ? (
+          <span className="text-primary">{t("statusLifetime")}</span>
+        ) : active && until ? (
           <span className="text-primary">
-            {t("statusPremium", { date: format.dateTime(until, DATE_FORMAT) })}
+            {t("statusPremium", { date: format.dateTime(until, "short") })}
           </span>
         ) : (
           t("statusFree")
