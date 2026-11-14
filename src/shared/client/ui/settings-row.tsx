@@ -9,8 +9,9 @@ type BaseProps = {
   label: string
   value?: ReactNode
   showChevron?: boolean
+  disabled?: boolean
   className?: string
-  children?: React.ReactNode
+  children?: ReactNode
 }
 
 type RowLinkProps = BaseProps &
@@ -30,13 +31,15 @@ export function SettingsRow(props: SettingsRowProps) {
     label,
     value,
     showChevron = true,
+    disabled = false,
     className,
     children,
     ...rest
   } = props
 
   const classes = cn(
-    "flex min-h-14 w-full items-center gap-3 px-4 text-left transition-colors active:bg-muted disabled:opacity-60",
+    "flex min-h-14 w-full items-center gap-3 px-4 text-left transition-colors",
+    !disabled && "active:bg-muted",
     className
   )
 
@@ -52,7 +55,7 @@ export function SettingsRow(props: SettingsRowProps) {
     </>
   )
 
-  if (props.href) {
+  if (props.href && !disabled) {
     return (
       <Link
         className={classes}
@@ -67,7 +70,8 @@ export function SettingsRow(props: SettingsRowProps) {
   return (
     <button
       type="button"
-      className={classes}
+      disabled={disabled}
+      className={cn(classes, disabled && "cursor-default")}
       {...(rest as ComponentProps<"button">)}
     >
       {content}

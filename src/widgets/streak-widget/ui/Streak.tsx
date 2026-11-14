@@ -13,6 +13,7 @@ export async function Streak() {
         icon={<Flame className="size-5" />}
         label={t("streak")}
         showChevron={false}
+        disabled
       >
         <p className="text-sm text-muted-foreground">
           <span className="font-semibold tracking-tight">{streak}</span>

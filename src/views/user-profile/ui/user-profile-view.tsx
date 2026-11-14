@@ -21,15 +21,12 @@ export async function UserProfileView() {
         <UserProfile profile={profile} />
 
         <div className="mt-8 flex flex-col gap-8">
-          <SettingsGroup title={t("subscription")}>
+          <SettingsGroup title={t("main")}>
             <PremiumRow
               premiumUntil={profile.premiumUntil}
               active={isPremium(profile)}
               lifetime={isLifetime(profile)}
             />
-          </SettingsGroup>
-
-          <SettingsGroup title={t("stats")}>
             <SettingsRow
               icon={<Eye className="size-5" />}
               label={t("statsSub")}
@@ -39,17 +36,15 @@ export async function UserProfileView() {
 
           <SettingsGroup title={t("settings")}>
             <LanguageSwitcher />
-          </SettingsGroup>
 
-          {profile.role === "ADMIN" && (
-            <SettingsGroup title={t("admin")}>
+            {profile.role === "ADMIN" && (
               <SettingsRow
                 icon={<User className="size-5" />}
                 label={t("adminSub")}
                 href="/admin"
               />
-            </SettingsGroup>
-          )}
+            )}
+          </SettingsGroup>
         </div>
       </Container>
     </main>

@@ -20,7 +20,9 @@ export function PremiumRow({ premiumUntil, active, lifetime }: PremiumRowProps) 
     <SettingsRow
       icon={<Crown className="size-5" />}
       label={t("subscription")}
-      href={lifetime ? undefined : "/profile/paywall"}
+      href={active ? undefined : "/profile/paywall"}
+      showChevron={!active}
+      disabled={active}
       value={
         lifetime ? (
           <span className="text-primary">{t("statusLifetime")}</span>

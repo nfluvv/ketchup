@@ -13,6 +13,7 @@ export async function Learnt() {
         icon={<Brain className="size-5" />}
         label={t("learnedWords")}
         showChevron={false}
+        disabled
       >
         <p className="text-sm text-muted-foreground">
           <span className="font-semibold tracking-tight">{learnedWordsCount}</span>

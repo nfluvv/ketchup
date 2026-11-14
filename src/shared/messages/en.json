@@ -112,6 +112,7 @@
   },
 
   "profile": {
+    "main": "Main",
     "lang": "Language",
     "settings": "Settings",
     "stats": "Statistics",
