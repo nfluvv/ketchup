@@ -21,7 +21,7 @@ export function PremiumRow({ premiumUntil, active }: PremiumRowProps) {
     <SettingsRow
       icon={<Crown className="size-5" />}
       label={t("subscription")}
-      href="/profile/paywall"
+      href={active ? undefined : "/profile/paywall"}
       value={
         active && until ? (
           <span className="text-primary">

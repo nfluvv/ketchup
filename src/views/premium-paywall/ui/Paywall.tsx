@@ -1,26 +1,12 @@
-import { redirect } from "next/navigation"
 import { Check, Sparkles } from "lucide-react"
 import { getTranslations } from "next-intl/server"
-
-import { auth } from "@/auth"
-import { prisma } from "@/shared/server/db/prisma"
 import { Container } from "@/shared/client/ui"
 import { PRODUCTS } from "@/entities/order/config/products"
-import { isPremium } from "@/entities/user/lib/is-premium"
 import { FEATURE_KEYS, PLAN_CONFIG } from "@/features/buy-premium/config/plans"
 
 import { PaywallPlans } from "./PaywallPlans"
 
 export async function PaywallView() {
-  const session = await auth()
-  if (session?.user?.id) {
-    const user = await prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { premiumUntil: true },
-    })
-    if (user && isPremium(user)) redirect("/profile")
-  }
-
   const t = await getTranslations("paywall")
 
   const plans = PLAN_CONFIG.map((p) => ({
