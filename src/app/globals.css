@@ -152,6 +152,8 @@
   --accent-text: #6ab3f2;
   --section-header: #6ab3f2;
   --subtitle: #929297;
+
+  --bottom-nav-height: 4rem;
 }
 
 * {

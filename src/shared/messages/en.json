@@ -114,20 +114,53 @@
   "profile": {
     "lang": "Language",
     "settings": "Settings",
-    "links": "Links",
     "stats": "Statistics",
+    "links": "Links",
     "admin": "Admin",
-    "adminSub": "Admin Panel",
+    "adminSub": "Admin panel",
     "subscription": "Subscription",
     "statusFree": "Free",
     "statusPremium": "Ketchup+ until {date}",
     "premiumActivated": "Premium activated",
-    "paymentFailed": "Failed to process payment",
-    "openInTelegram": "Open in Telegram",
+    "paymentFailed": "Payment failed",
+    "openInTelegram": "Open the app in Telegram",
     "streak": "Streak",
     "days": "days",
-    "statsSub": "Watch your stats",
-    "learnedWords": "Learned words"
+    "statsSub": "View statistics",
+    "learnedWords": "Words learned",
+    "errors": {
+      "unauthorized": "Please sign in",
+      "invalidProduct": "Plan is unavailable",
+      "alreadyPremium": "Subscription is already active"
+    }
+  },
+  "paywall": {
+    "badge": "Ketchup+",
+    "title": "Boost your vocabulary to the max",
+    "subtitle": "Remove all limits and use the app as a full-fledged language tool.",
+    "pay": "Pay {stars}",
+    "creating": "Creating invoice...",
+    "features": {
+      "decks": "Up to 100 decks and 100 cards in each",
+      "import": "Smart text import and export of decks",
+      "analytics": "Advanced analytics and weak-word detection",
+      "priority": "Priority access to new modes"
+    },
+    "plans": {
+      "month": {
+        "title": "1 month",
+        "subtitle": "Try unlimited"
+      },
+      "year": {
+        "title": "1 year",
+        "subtitle": "Best for studying"
+      },
+      "lifetime": {
+        "title": "Lifetime",
+        "subtitle": "Pay once",
+        "badge": "80% choice"
+      }
+    }
   },
   
   "activity": {
