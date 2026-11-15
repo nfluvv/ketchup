@@ -14,12 +14,10 @@ import type { AdminUsersResponse } from "../api/use-admin-users-query"
 
 type AdminUsersTableRowProps = {
   user: AdminUsersResponse["users"][number]
-  onPremiumChangeSuccess: () => void
 }
 
 export function AdminUsersTableRow({
   user,
-  onPremiumChangeSuccess,
 }: AdminUsersTableRowProps) {
   const label = user.name ?? user.username ?? String(user.telegramId)
   const initial = label.charAt(0).toUpperCase()

@@ -3,8 +3,8 @@ import { getTranslations } from "next-intl/server"
 import { SettingsRow } from "@/shared/client/ui"
 import { Flame } from "lucide-react"
 
-export async function Streak() {
-  const streak = await getStreak()
+export async function Streak({ userId, timezone }: { userId: string; timezone: string }) {
+  const streak = await getStreak(userId, timezone)
   const t = await getTranslations("profile")
 
   return (

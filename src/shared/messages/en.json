@@ -136,6 +136,7 @@
       "alreadyPremium": "Subscription is already active"
     }
   },
+  
   "paywall": {
     "badge": "Ketchup+",
     "title": "Boost your vocabulary to the max",
@@ -163,6 +164,29 @@
         "badge": "80% choice"
       }
     }
+  },
+
+  "premiumStats": {
+    "title": "Detailed statistics",
+    "period": "Last 30 days",
+    "reviews": "Reviews",
+    "accuracy": "Accuracy",
+    "ratings": "Answers",
+    "again": "Forgot",
+    "hard": "Hard",
+    "good": "Good",
+    "easy": "Easy",
+    "perDay": "Reviews per day",
+    "perDayTitle": "{date}: {count, plural, one {# review} other {# reviews}}",
+    "hardest": "Hardest cards",
+    "fails": "{count, plural, one {# time forgotten} other {# times forgotten}}",
+    "empty": "No reviews yet. Complete a review session and your stats will appear here.",
+    "teaserTitle": "Detailed statistics",
+    "teaserDescription": "Understand how well you actually remember.",
+    "teaserAccuracy": "Answer accuracy",
+    "teaserPerDay": "Reviews per day",
+    "teaserHardest": "Your hardest cards",
+    "teaserAction": "Get Premium"
   },
   
   "activity": {

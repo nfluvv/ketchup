@@ -1,13 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { useQueryClient } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
 
 import { UsersPagination } from "./UsersPagination"
 
 import {
-  adminUsersQueryKey,
   useAdminUsersQuery,
 } from "../api/use-admin-users-query"
 
@@ -24,7 +22,6 @@ export function AdminUsers({
   initialPage,
 }: AdminUsersProps) {
   const t = useTranslations("adminUsers")
-  const queryClient = useQueryClient()
 
   const [query, setQuery] = useState(initialQuery)
   const [page, setPage] = useState(initialPage)
@@ -34,12 +31,6 @@ export function AdminUsers({
   const handleSearch = (value: string) => {
     setQuery(value)
     setPage(1)
-  }
-
-  const handlePremiumChangeSuccess = () => {
-    void queryClient.invalidateQueries({
-      queryKey: adminUsersQueryKey(query, page),
-    })
   }
 
   if (isError) {
@@ -57,7 +48,6 @@ export function AdminUsers({
       <AdminUsersTable
         users={data?.users ?? []}
         isPending={isPending}
-        onPremiumChangeSuccess={handlePremiumChangeSuccess}
       />
 
       {data && (

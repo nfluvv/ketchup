@@ -3,8 +3,8 @@ import { getTranslations } from "next-intl/server"
 import { SettingsRow } from "@/shared/client/ui"
 import { Brain } from "lucide-react"
 
-export async function Learnt() {
-  const learnedWordsCount = await getLearnedWordsCount()
+export async function Learnt({ userId }: { userId: string }) {
+  const learnedWordsCount = await getLearnedWordsCount(userId)
   const t = await getTranslations("profile")
 
   return (

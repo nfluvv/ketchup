@@ -2,9 +2,9 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { ActivityHeatmap } from "@/entities/study-session"
 import { getActivity } from "@/entities/study-session/api/queries"
 
-export const Activity = async () => {
+export const Activity = async ({ userId, timezone }: { userId: string; timezone: string }) => {
   const [activity, t, locale] = await Promise.all([
-    getActivity(),
+    getActivity(userId, timezone),
     getTranslations("activity"),
     getLocale(),
   ])

@@ -26,19 +26,19 @@ export const PRODUCTS = {
   premium_month: {
     title: "1 month Premium",
     description: "30 days of unlimited decks, smart import and stats",
-    stars: 149,
+    stars: 99,
     fulfill: grantPremium(30),
   },
   premium_year: {
     title: "1 year Premium",
     description: "365 days of full Ketchup+ access (save 72%)",
-    stars: 499,
+    stars: 349,
     fulfill: grantPremium(365),
   },
   premium_lifetime: {
     title: "Lifetime Premium",
     description: "Permanent access to all Ketchup+ features forever",
-    stars: 799,
+    stars: 499,
     fulfill: grantPremium(LIFETIME_DAYS),
   },
 } satisfies Record<

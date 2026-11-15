@@ -1,42 +1,61 @@
 import "server-only"
 import { cache } from "react"
-import { auth } from "@/auth"
 import { prisma } from "@/shared/server/db/prisma"
-import { getLocalDateKey } from "@/shared/server/lib/timezone"
+import { buildDays, daysAgo } from "@/shared/server/lib/days"
 
-export type ActivityDay = { date: string; count: number }
-
-export const getActivity = cache(async (days = 182): Promise<ActivityDay[]> => {
-  const session = await auth()
-  if (!session?.user?.id) return []
-
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { timezone: true },
-  })
-  const timezone = user?.timezone ?? "UTC"
-
-  const since = new Date()
-  since.setUTCDate(since.getUTCDate() - days - 1)
-
-  const sessions = await prisma.studySession.findMany({
-    where: { userId: session.user.id, completedAt: { gte: since } },
-    select: { completedAt: true },
+export const getReviewSummary = cache(async (userId: string, days = 30) => {
+  const rows = await prisma.reviewLog.groupBy({
+    by: ["quality"],
+    where: { userId, reviewedAt: { gte: daysAgo(days) } },
+    _count: { _all: true },
   })
 
-  const counts = new Map<string, number>()
-  for (const s of sessions) {
-    const key = getLocalDateKey(s.completedAt, timezone)
-    counts.set(key, (counts.get(key) ?? 0) + 1)
-  }
+  const byQuality = [0, 1, 2, 3].map(
+    (q) => rows.find((r) => r.quality === q)?._count._all ?? 0
+  )
+  const total = byQuality.reduce((a, b) => a + b, 0)
+  const good = byQuality[2] + byQuality[3]
 
-  const result: ActivityDay[] = []
-  const cursor = new Date()
-  for (let i = 0; i < days; i++) {
-    const key = getLocalDateKey(cursor, timezone)
-    result.push({ date: key, count: counts.get(key) ?? 0 })
-    cursor.setUTCDate(cursor.getUTCDate() - 1)
+  return {
+    total,
+    byQuality,
+    accuracy: total ? Math.round((good / total) * 100) : 0,
   }
+})
 
-  return result.reverse()
+export const getReviewsPerDay = cache(
+  async (userId: string, timezone: string, days = 30) => {
+    const logs = await prisma.reviewLog.findMany({
+      where: { userId, reviewedAt: { gte: daysAgo(days + 1) } },
+      select: { reviewedAt: true },
+    })
+
+    return buildDays(
+      logs.map((l) => l.reviewedAt),
+      timezone,
+      days
+    )
+  }
+)
+
+export const getHardestCards = cache(async (userId: string, limit = 5) => {
+  const rows = await prisma.reviewLog.groupBy({
+    by: ["cardId"],
+    where: { userId, quality: 0 },
+    _count: { _all: true },
+    orderBy: { _count: { cardId: "desc" } },
+    take: limit,
+  })
+  if (rows.length === 0) return []
+
+  const cards = await prisma.card.findMany({
+    where: { id: { in: rows.map((r) => r.cardId) } },
+    select: { id: true, term: true, definition: true },
+  })
+  const byId = new Map(cards.map((c) => [c.id, c]))
+
+  return rows.flatMap((r) => {
+    const card = byId.get(r.cardId)
+    return card ? [{ ...card, fails: r._count._all }] : []
+  })
 })

@@ -16,13 +16,11 @@ import { AdminUsersTableRow } from "./AdminUsersTableRow"
 type AdminUsersTableProps = {
   users: AdminUsersResponse["users"]
   isPending: boolean
-  onPremiumChangeSuccess: () => void
 }
 
 export function AdminUsersTable({
   users,
   isPending,
-  onPremiumChangeSuccess,
 }: AdminUsersTableProps) {
   const t = useTranslations("adminUsers")
 
@@ -52,7 +50,6 @@ export function AdminUsersTable({
             <AdminUsersTableRow
               key={user.id}
               user={user}
-              onPremiumChangeSuccess={onPremiumChangeSuccess}
             />
           ))
         )}
