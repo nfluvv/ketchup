@@ -24,12 +24,13 @@ interface DashboardProps {
 export async function DashboardView({ searchParams }: DashboardProps) {
   const { query = "", filter = "all" } = await searchParams
 
-  const [decks, recentStudied, user] = await Promise.all([
-    getUserDecks(),
-    getRecentStudiedDecks(),
-    getCurrentUser(),
-  ])
+  const user = await getCurrentUser()
+  if (!user) return <AuthGate />
 
+  const [decks, recentStudied] = await Promise.all([
+    getUserDecks(),
+    getRecentStudiedDecks(user.id),
+  ])
   if (!user) return <AuthGate />
 
   const currentDecksCount = decks?.length ?? 0
