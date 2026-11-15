@@ -103,7 +103,7 @@ const handleGrade = useCallback(
   )
 
   return (
-    <main className="mx-auto max-w-xl py-8">
+    <main className="max-w-2xl mt-8">
       <Container>
         <div className="mb-6 flex items-start justify-between">
           <div>

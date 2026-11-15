@@ -77,7 +77,7 @@ export function DeckStudyView({ deck, initialMode }: DeckStudyViewProps) {
   }, [])
 
   return (
-    <main className="mx-auto flex max-w-xl flex-col gap-4 py-8">
+    <main className="max-w-2xl flex flex-col gap-4 py-8">
       <Container>
         {!finished && mode === "browse" && (
           <StudyModeTabs
