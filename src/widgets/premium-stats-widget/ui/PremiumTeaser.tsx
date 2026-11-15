@@ -14,9 +14,6 @@ export async function PremiumTeaser({ href = "/profile/paywall" }: { href?: stri
   return (
     <section className="flex flex-col gap-4 rounded-2xl bg-card p-4">
       <header className="flex items-center gap-3">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-          <Lock className="size-4" />
-        </div>
         <div className="flex flex-col gap-1">
           <h2 className="text-base font-semibold leading-none">{t("teaserTitle")}</h2>
           <p className="text-xs text-muted-foreground">{t("teaserDescription")}</p>

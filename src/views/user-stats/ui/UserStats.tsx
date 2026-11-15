@@ -24,9 +24,8 @@ export async function UserStatsView() {
             <Streak userId={user.id} timezone={user.timezone} />
             <Learnt userId={user.id} />
             <Activity userId={user.id} timezone={user.timezone} />
+            {isPremium(user) ? <PremiumStats user={user} /> : <PremiumTeaser />}
           </SettingsGroup>
-
-          {isPremium(user) ? <PremiumStats user={user} /> : <PremiumTeaser />}
         </div>
       </Container>
     </main>
