@@ -32,8 +32,8 @@ export async function AdminPage({ searchParams }: AdminPageProps) {
   })
 
   return (
-    <main className="max-w-2xl space-y-6 py-10">
-      <Container>
+    <main className="text-foreground">
+      <Container className="py-5 sm:py-8">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
 
         <HydrationBoundary state={dehydrate(queryClient)}>

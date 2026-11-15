@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server"
-import { BarChart3, Lock, Target, TrendingUp } from "lucide-react"
+import { BarChart3, Target, TrendingUp } from "lucide-react"
 import { Link } from "@/shared/i18n/navigation"
 
 export async function PremiumTeaser({ href = "/profile/paywall" }: { href?: string }) {

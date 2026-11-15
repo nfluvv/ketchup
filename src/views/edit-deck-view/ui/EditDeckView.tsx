@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl"
 import { Layers } from "lucide-react"
 
 import { AddCardForm } from "@/features/create-card"
+import { ImportCardsForm } from "@/features/deck-import"
+import { ExportCardsButton } from "@/features/deck-export"
 import { SaveDeckControl } from "@/features/save-deck-changes"
 import { Input, Label, Container } from "@/shared/client/ui"
 import { DeckCardsList } from "@/widgets/deck-cards-list"
@@ -33,6 +35,8 @@ export function EditDeckView({
   cardsLimit,
 }: DeckEditDashboardProps) {
   const t = useTranslations("deckCreation")
+  const tImport = useTranslations("deckImport")
+  const tExport = useTranslations("deckExport")
 
   const [cards, setCards] = useState<CardItem[]>(initialDeck.cards)
   const [title, setTitle] = useState(initialDeck.title ?? "")
@@ -42,7 +46,7 @@ export function EditDeckView({
   const trimmedTitle = title.trim()
 
   return (
-    <main className="min-h-screen text-foreground">
+    <main className="text-foreground">
       <Container className="py-5 sm:py-8">
         <div className="overflow-hidden rounded-2xl">
           <header className="border-b border-border/60 px-4 py-4">
@@ -98,6 +102,32 @@ export function EditDeckView({
                 onCardAdded={(card) => setCards((prev) => [...prev, card])}
               />
             </div>
+
+            <details className="mt-6 border-t border-border/60 pt-6">
+              <summary className="cursor-pointer text-sm font-medium">
+                {tImport("title")}
+              </summary>
+
+              <div className="mt-4">
+                <ImportCardsForm
+                  deckId={initialDeck.id}
+                  remaining={Math.max(0, cardsLimit - cards.length)}
+                  onImported={(added) =>
+                    setCards((prev) => [...prev, ...added])
+                  }
+                />
+              </div>
+            </details>
+
+            <details className="mt-6 border-t border-border/60 pt-6">
+              <summary className="cursor-pointer text-sm font-medium">
+                {tExport("title")}
+              </summary>
+
+              <div className="mt-4">
+                <ExportCardsButton cards={cards} />
+              </div>
+            </details>
           </section>
 
           <section className="border-t border-border/60 px-5 py-6">

@@ -38,7 +38,21 @@ export function SaveDeckControl({
     currentStatus === "PUBLIC" ? "PUBLIC" : "PRIVATE"
   )
 
+  // то, что сейчас лежит в базе (обновляется после успешного сохранения)
+  const [saved, setSaved] = useState({
+    title,
+    description: description ?? "",
+  })
+
   const canPublish = cardsCount > 0
+
+  const isDirty =
+    currentStatus === "DRAFT" || // черновик нужно сохранить хотя бы раз
+    title !== saved.title ||
+    (description ?? "") !== saved.description ||
+    target !== currentStatus
+
+  const publishBlocked = target === "PUBLIC" && !canPublish
 
   const handleSave = () => {
     startTransition(async () => {
@@ -49,6 +63,7 @@ export function SaveDeckControl({
           description,
           status: target,
         })
+        setSaved({ title, description: description ?? "" })
         toast.success(
           target === "PUBLIC" ? t("publishSuccess") : t("saveSuccess")
         )
@@ -58,6 +73,7 @@ export function SaveDeckControl({
       }
     })
   }
+
   return (
     <div className="flex w-full flex-col gap-3 px-5">
       <div
@@ -103,7 +119,7 @@ export function SaveDeckControl({
 
       <Button
         type="button"
-        disabled={isPending || disabled}
+        disabled={isPending || disabled || !isDirty || publishBlocked}
         onClick={handleSave}
         className="shrink-0 rounded-full font-semibold"
       >

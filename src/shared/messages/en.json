@@ -145,7 +145,7 @@
     "creating": "Creating invoice...",
     "features": {
       "decks": "Up to 100 decks and 100 cards in each",
-      "import": "Smart text import and export of decks",
+      "import": "Advanced text import and export of decks",
       "analytics": "Advanced analytics and weak-word detection",
       "priority": "Priority access to new modes"
     },
@@ -164,6 +164,30 @@
         "badge": "80% choice"
       }
     }
+  },
+
+  "deckImport": {
+    "title": "Import cards",
+    "hint": "One card per line: term, then a Tab, then the definition. Copying two columns from Excel or Google Sheets works too.",
+    "placeholder": "hello; привет\nworld; мир",
+    "preview": "Recognized: {count}, skipped: {skipped}",
+    "button": "Import {count, plural, one {# card} other {# cards}}",
+    "importing": "Importing...",
+    "success": "Imported: {count}",
+    "errors": {
+      "empty": "No valid cards found",
+      "tooMany": "Too many cards at once (max 100)",
+      "cardsLimitReached": "You have reached your card limit",
+      "failed": "Failed to import cards"
+    }
+  },
+
+  "deckExport": {
+    "title": "Export cards",
+    "hint": "Copies all cards as text: one per line, term and definition separated by a Tab. You can paste it into another deck via import.",
+    "button": "Copy {count, plural, one {# card} other {# cards}}",
+    "copied": "Copied",
+    "failed": "Couldn't access the clipboard. Select and copy the text below."
   },
 
   "premiumStats": {

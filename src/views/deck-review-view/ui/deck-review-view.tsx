@@ -103,8 +103,8 @@ const handleGrade = useCallback(
   )
 
   return (
-    <main className="max-w-2xl mt-8">
-      <Container>
+    <main className="text-foreground">
+      <Container className="py-5 sm:py-8">
         <div className="mb-6 flex items-start justify-between">
           <div>
             <h1 className="text-xl font-semibold">{deck.title}</h1>
