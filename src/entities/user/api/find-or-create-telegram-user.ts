@@ -23,7 +23,10 @@ export async function findOrCreateTelegramUser(tg: TelegramUser) {
     const username = await generateUniqueUsername(tg.username ?? tg.first_name)
     return await prisma.user.create({
       data: {
-        telegramId, name, image, username,
+        telegramId,
+        name,
+        image,
+        username,
         locale: tg.language_code?.startsWith("en") ? "en" : "ru",
       },
     })

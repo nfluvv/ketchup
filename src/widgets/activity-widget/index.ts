@@ -1,1 +1,1 @@
-export { Activity } from './ui/ActivityWidget'
+export { Activity } from "./ui/ActivityWidget"

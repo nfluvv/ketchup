@@ -34,7 +34,8 @@ export async function importCardsAction(
 
   const { cards, skipped } = parseCards(raw)
   if (cards.length === 0) return { ok: false, error: "empty" }
-  if (cards.length > MAX_CARDS_PER_IMPORT) return { ok: false, error: "tooMany" }
+  if (cards.length > MAX_CARDS_PER_IMPORT)
+    return { ok: false, error: "tooMany" }
 
   const limit = await getCardsLimit(userId)
   if (deck._count.cards + cards.length > limit) {

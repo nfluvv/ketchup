@@ -13,8 +13,10 @@ const CHUNK = 15
 
 const TEXTS = {
   ru: {
-    streak: "🔥 Ваша серия сгорит сегодня! Повторите слова, иначе потеряете её.",
-    start: "📚 Начните серию: пара минут повторения в день, и слова запомнятся.",
+    streak:
+      "🔥 Ваша серия сгорит сегодня! Повторите слова, иначе потеряете её.",
+    start:
+      "📚 Начните серию: пара минут повторения в день, и слова запомнятся.",
     open: "Открыть",
   },
   en: {
@@ -26,7 +28,11 @@ const TEXTS = {
 
 const getLocalHour = (date: Date, timeZone: string) =>
   Number(
-    new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", hourCycle: "h23" }).format(date)
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone,
+      hour: "2-digit",
+      hourCycle: "h23",
+    }).format(date)
   )
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -34,7 +40,9 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 type Job = { id: string; chatId: number; text: string; button: string }
 
 export async function GET(req: Request) {
-  if (req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (
+    req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`
+  ) {
     return new Response("Unauthorized", { status: 401 })
   }
 
@@ -70,7 +78,10 @@ export async function GET(req: Request) {
       const today = getLocalDateKey(now, u.timezone)
       if (days.has(today)) continue
 
-      const yesterday = getLocalDateKey(new Date(now.getTime() - DAY), u.timezone)
+      const yesterday = getLocalDateKey(
+        new Date(now.getTime() - DAY),
+        u.timezone
+      )
       const hasStreak = days.has(yesterday)
 
       if (
@@ -104,16 +115,24 @@ export async function GET(req: Request) {
             chat_id: job.chatId,
             text: job.text,
             reply_markup: {
-              inline_keyboard: [[{ text: job.button, web_app: { url: process.env.APP_URL } }]],
+              inline_keyboard: [
+                [{ text: job.button, web_app: { url: process.env.APP_URL } }],
+              ],
             },
           })
-          await prisma.user.update({ where: { id: job.id }, data: { lastNotifiedAt: now } })
+          await prisma.user.update({
+            where: { id: job.id },
+            data: { lastNotifiedAt: now },
+          })
           sent++
         } catch (e) {
           const msg = e instanceof Error ? e.message : ""
           if (msg.includes("Forbidden") || msg.includes("chat not found")) {
             blocked++
-            await prisma.user.update({ where: { id: job.id }, data: { notifyStreak: false } })
+            await prisma.user.update({
+              where: { id: job.id },
+              data: { notifyStreak: false },
+            })
           } else {
             console.error("[streak] send failed", job.id, msg)
           }
@@ -123,5 +142,10 @@ export async function GET(req: Request) {
     if (i + CHUNK < jobs.length) await sleep(1000)
   }
 
-  return Response.json({ checked: users.length, queued: jobs.length, sent, blocked })
+  return Response.json({
+    checked: users.length,
+    queued: jobs.length,
+    sent,
+    blocked,
+  })
 }

@@ -16,9 +16,7 @@ type AdminUsersTableRowProps = {
   user: AdminUsersResponse["users"][number]
 }
 
-export function AdminUsersTableRow({
-  user,
-}: AdminUsersTableRowProps) {
+export function AdminUsersTableRow({ user }: AdminUsersTableRowProps) {
   const label = user.name ?? user.username ?? String(user.telegramId)
   const initial = label.charAt(0).toUpperCase()
 
@@ -52,7 +50,7 @@ export function AdminUsersTableRow({
       <TableCell className="font-mono text-xs text-muted-foreground">
         {user.telegramId}
       </TableCell>
-{/* 
+      {/* 
       <TableCell>
         <PremiumToggle
           userId={user.id}

@@ -18,10 +18,7 @@ type AdminUsersTableProps = {
   isPending: boolean
 }
 
-export function AdminUsersTable({
-  users,
-  isPending,
-}: AdminUsersTableProps) {
+export function AdminUsersTable({ users, isPending }: AdminUsersTableProps) {
   const t = useTranslations("adminUsers")
 
   return (
@@ -46,12 +43,7 @@ export function AdminUsersTable({
             </TableCell>
           </TableRow>
         ) : (
-          users.map((user) => (
-            <AdminUsersTableRow
-              key={user.id}
-              user={user}
-            />
-          ))
+          users.map((user) => <AdminUsersTableRow key={user.id} user={user} />)
         )}
       </TableBody>
     </Table>

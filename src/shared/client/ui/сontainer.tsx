@@ -9,10 +9,7 @@ export const Container = ({
 }) => {
   return (
     <div
-      className={cn(
-        "mx-auto w-full max-w-md px-4 text-foreground",
-        className
-      )}
+      className={cn("mx-auto w-full max-w-md px-4 text-foreground", className)}
     >
       {children}
     </div>

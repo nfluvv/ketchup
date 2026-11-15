@@ -5,9 +5,7 @@ import { useTranslations } from "next-intl"
 
 import { UsersPagination } from "./UsersPagination"
 
-import {
-  useAdminUsersQuery,
-} from "../api/use-admin-users-query"
+import { useAdminUsersQuery } from "../api/use-admin-users-query"
 
 import { AdminUsersTable } from "./AdminUsersTable"
 import { AdminUsersToolbar } from "./AdminUsersToolbar"
@@ -17,10 +15,7 @@ type AdminUsersProps = {
   initialPage: number
 }
 
-export function AdminUsers({
-  initialQuery,
-  initialPage,
-}: AdminUsersProps) {
+export function AdminUsers({ initialQuery, initialPage }: AdminUsersProps) {
   const t = useTranslations("adminUsers")
 
   const [query, setQuery] = useState(initialQuery)
@@ -45,10 +40,7 @@ export function AdminUsers({
         onSearch={handleSearch}
       />
 
-      <AdminUsersTable
-        users={data?.users ?? []}
-        isPending={isPending}
-      />
+      <AdminUsersTable users={data?.users ?? []} isPending={isPending} />
 
       {data && (
         <UsersPagination

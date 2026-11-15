@@ -11,10 +11,7 @@ interface UserDecksProps {
   decks: DeckWithCount[]
 }
 
-export const UserDecks = async ({
-  profile,
-  decks,
-}: UserDecksProps) => {
+export const UserDecks = async ({ profile, decks }: UserDecksProps) => {
   const t = await getTranslations("profileDecks")
   const profileName = profile.name?.trim() || profile.username || "User"
 
@@ -63,7 +60,7 @@ export const UserDecks = async ({
                   key={deck.id}
                   deck={deck}
                   variant="public"
-                  actions={<CloneDeckButton deckId={deck.id}/>}
+                  actions={<CloneDeckButton deckId={deck.id} />}
                 />
               ))}
             </div>

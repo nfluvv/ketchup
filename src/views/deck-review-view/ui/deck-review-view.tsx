@@ -44,30 +44,30 @@ export function DeckReviewView({ deck, dueCards }: DeckReviewViewProps) {
   const current = queue[0]
   useRecordStudySession(deck.id, queue.length === 0 && dueCards.length > 0)
 
-const handleGrade = useCallback(
-  async (quality: Quality) => {
-    if (!current || isPending || isAnimating) return
-    setIsPending(true)
-    stopSpeaking?.()
+  const handleGrade = useCallback(
+    async (quality: Quality) => {
+      if (!current || isPending || isAnimating) return
+      setIsPending(true)
+      stopSpeaking?.()
 
-    try {
-      const isLast = queue.length === 1
+      try {
+        const isLast = queue.length === 1
 
-      await reviewCardAction(current.id, quality)
-      if (isLast) await recordStudySessionAction(deck.id)
+        await reviewCardAction(current.id, quality)
+        if (isLast) await recordStudySessionAction(deck.id)
 
-      const remaining = queue.slice(1)
-      pendingRef.current = isLast ? "finish" : { remaining }
+        const remaining = queue.slice(1)
+        pendingRef.current = isLast ? "finish" : { remaining }
 
-      setIsAnimating(true)
-      setFlipped(false)
-    } catch (error) {
-      setIsPending(false)
-      throw error
-    }
-  },
-  [current, isPending, isAnimating, queue, stopSpeaking, deck.id]
-)
+        setIsAnimating(true)
+        setFlipped(false)
+      } catch (error) {
+        setIsPending(false)
+        throw error
+      }
+    },
+    [current, isPending, isAnimating, queue, stopSpeaking, deck.id]
+  )
 
   const handleFlipEnd = useCallback(() => {
     const action = pendingRef.current

@@ -12,4 +12,9 @@ export const PLAN_CONFIG = [
 
 export const DEFAULT_PRODUCT_ID: ProductId = "premium_lifetime"
 
-export const FEATURE_KEYS = ["decks", "import", "analytics", "priority"] as const
+export const FEATURE_KEYS = [
+  "decks",
+  "import",
+  "analytics",
+  "priority",
+] as const

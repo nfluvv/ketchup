@@ -46,5 +46,4 @@ export const PRODUCTS = {
   { title: string; description: string; stars: number; fulfill: Fulfill }
 >
 
-
 export type ProductId = keyof typeof PRODUCTS

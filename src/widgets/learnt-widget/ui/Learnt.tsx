@@ -16,7 +16,9 @@ export async function Learnt({ userId }: { userId: string }) {
         disabled
       >
         <p className="text-sm text-muted-foreground">
-          <span className="font-semibold tracking-tight">{learnedWordsCount}</span>
+          <span className="font-semibold tracking-tight">
+            {learnedWordsCount}
+          </span>
         </p>
       </SettingsRow>
     </div>

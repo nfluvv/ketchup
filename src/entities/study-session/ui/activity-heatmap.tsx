@@ -2,8 +2,8 @@ import type { ActivityDay } from "../api/queries"
 import { ScrollToEnd } from "@/shared/client/ui"
 
 const CELL = 10
-const GAP = 3 
-const HEADER = 14 
+const GAP = 3
+const HEADER = 14
 
 const LEVELS = [
   "bg-muted",
@@ -37,7 +37,10 @@ export function ActivityHeatmap({ days, locale, labels }: Props) {
   const offset = (new Date(`${days[0].date}T00:00:00Z`).getUTCDay() + 6) % 7
   const weeksCount = Math.ceil((days.length + offset) / 7)
 
-  const monthFmt = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" })
+  const monthFmt = new Intl.DateTimeFormat(locale, {
+    month: "short",
+    timeZone: "UTC",
+  })
   const monthLabels: { col: number; text: string }[] = []
   let prevMonth = -1
   for (let w = 0; w < weeksCount; w++) {
@@ -56,7 +59,10 @@ export function ActivityHeatmap({ days, locale, labels }: Props) {
     })
   }
 
-  const weekdayFmt = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" })
+  const weekdayFmt = new Intl.DateTimeFormat(locale, {
+    weekday: "short",
+    timeZone: "UTC",
+  })
   const weekdayLabels = [0, 2, 4].map((i) => ({
     row: i,
     text: weekdayFmt.format(new Date(Date.UTC(2024, 0, 1 + i))),
@@ -95,7 +101,7 @@ export function ActivityHeatmap({ days, locale, labels }: Props) {
             {monthLabels.map((m) => (
               <div
                 key={m.col}
-                className="whitespace-nowrap text-[10px] leading-none text-muted-foreground"
+                className="text-[10px] leading-none whitespace-nowrap text-muted-foreground"
                 style={{ gridRow: 1, gridColumn: m.col + 1 }}
               >
                 {m.text}

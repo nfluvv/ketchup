@@ -28,7 +28,7 @@ export const getCurrentUser = cache(async () => {
       notifyStreak: true,
       lastNotifiedAt: true,
       locale: true,
-      timezone: true
+      timezone: true,
     },
   })
 })

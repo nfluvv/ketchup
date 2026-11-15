@@ -2,7 +2,11 @@ import { getTranslations } from "next-intl/server"
 import { BarChart3, Target, TrendingUp } from "lucide-react"
 import { Link } from "@/shared/i18n/navigation"
 
-export async function PremiumTeaser({ href = "/profile/paywall" }: { href?: string }) {
+export async function PremiumTeaser({
+  href = "/profile/paywall",
+}: {
+  href?: string
+}) {
   const t = await getTranslations("premiumStats")
 
   const perks = [
@@ -15,8 +19,12 @@ export async function PremiumTeaser({ href = "/profile/paywall" }: { href?: stri
     <section className="flex flex-col gap-4 rounded-2xl bg-card p-4">
       <header className="flex items-center gap-3">
         <div className="flex flex-col gap-1">
-          <h2 className="text-base font-semibold leading-none">{t("teaserTitle")}</h2>
-          <p className="text-xs text-muted-foreground">{t("teaserDescription")}</p>
+          <h2 className="text-base leading-none font-semibold">
+            {t("teaserTitle")}
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            {t("teaserDescription")}
+          </p>
         </div>
       </header>
 

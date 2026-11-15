@@ -130,7 +130,7 @@
     "statsSub": "Посмотреть статистику",
     "learnedWords": "Выучено слов",
     "statusLifetime": "Навсегда",
-    "errors": { 
+    "errors": {
       "unauthorized": "Нужно войти в аккаунт",
       "invalidProduct": "Тариф недоступен",
       "alreadyPremium": "Подписка уже активна"
@@ -369,7 +369,7 @@
     "studyModesDescription": "Выбери, как хочешь работать с этой колодой.",
     "chooseStudyMode": "Выбери режим и начинай учиться",
     "actionsText": "Пробел — перевернуть, ← → — листать, S — озвучить",
-    "shareText": "Посмотри колоду «{title}» в Telegram Mini App!", 
+    "shareText": "Посмотри колоду «{title}» в Telegram Mini App!",
     "linkCopied": "Ссылка скопирована в буфер обмена",
     "shareAria": "Поделиться колодой"
   },

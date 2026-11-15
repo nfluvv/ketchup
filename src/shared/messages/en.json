@@ -136,7 +136,7 @@
       "alreadyPremium": "Subscription is already active"
     }
   },
-  
+
   "paywall": {
     "badge": "Ketchup+",
     "title": "Boost your vocabulary to the max",
@@ -212,7 +212,7 @@
     "teaserHardest": "Your hardest cards",
     "teaserAction": "Get Premium"
   },
-  
+
   "activity": {
     "title": "Activity",
     "period": "Last 6 months",

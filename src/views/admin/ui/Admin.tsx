@@ -37,10 +37,7 @@ export async function AdminPage({ searchParams }: AdminPageProps) {
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
 
         <HydrationBoundary state={dehydrate(queryClient)}>
-          <AdminUsers
-            initialQuery={q}
-            initialPage={pageNum}
-          />
+          <AdminUsers initialQuery={q} initialPage={pageNum} />
         </HydrationBoundary>
       </Container>
     </main>

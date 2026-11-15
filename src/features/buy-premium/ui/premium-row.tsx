@@ -11,7 +11,11 @@ type PremiumRowProps = {
   lifetime: boolean
 }
 
-export function PremiumRow({ premiumUntil, active, lifetime }: PremiumRowProps) {
+export function PremiumRow({
+  premiumUntil,
+  active,
+  lifetime,
+}: PremiumRowProps) {
   const t = useTranslations("profile")
   const format = useFormatter()
   const until = premiumUntil ? new Date(premiumUntil) : null

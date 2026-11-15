@@ -16,9 +16,7 @@ export default async function UserProfilePage({
 
   if (!profile) return <AuthGate />
 
-  const [decks] = await Promise.all([
-    getPublicUserDecks(profile.id),
-  ])
+  const [decks] = await Promise.all([getPublicUserDecks(profile.id)])
 
   if (!decks) notFound()
 

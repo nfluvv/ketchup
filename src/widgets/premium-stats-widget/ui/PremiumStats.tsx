@@ -40,7 +40,7 @@ export async function PremiumStats({ user }: Props) {
   return (
     <section className="flex flex-col gap-5 rounded-2xl bg-card p-4">
       <header className="flex flex-col gap-1">
-        <h2 className="text-base font-semibold leading-none">{t("title")}</h2>
+        <h2 className="text-base leading-none font-semibold">{t("title")}</h2>
         <p className="text-xs text-muted-foreground">{t("period")}</p>
       </header>
 
@@ -50,11 +50,17 @@ export async function PremiumStats({ user }: Props) {
         <>
           <dl className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-muted/50 p-3">
-              <dt className="text-[11px] text-muted-foreground">{t("reviews")}</dt>
-              <dd className="text-2xl font-semibold tabular-nums">{summary.total}</dd>
+              <dt className="text-[11px] text-muted-foreground">
+                {t("reviews")}
+              </dt>
+              <dd className="text-2xl font-semibold tabular-nums">
+                {summary.total}
+              </dd>
             </div>
             <div className="rounded-xl bg-muted/50 p-3">
-              <dt className="text-[11px] text-muted-foreground">{t("accuracy")}</dt>
+              <dt className="text-[11px] text-muted-foreground">
+                {t("accuracy")}
+              </dt>
               <dd className="text-2xl font-semibold tabular-nums">
                 {summary.accuracy}%
               </dd>
@@ -95,7 +101,10 @@ export async function PremiumStats({ user }: Props) {
               {perDay.map((d) => (
                 <div
                   key={d.date}
-                  title={t("perDayTitle", { date: fmt(d.date), count: d.count })}
+                  title={t("perDayTitle", {
+                    date: fmt(d.date),
+                    count: d.count,
+                  })}
                   className="flex h-full min-w-0 flex-1 items-end"
                 >
                   <div
@@ -103,7 +112,10 @@ export async function PremiumStats({ user }: Props) {
                       d.count > 0 ? "bg-primary" : "bg-muted"
                     }`}
                     style={{
-                      height: d.count > 0 ? `${Math.max(8, (d.count / max) * 100)}%` : "4%",
+                      height:
+                        d.count > 0
+                          ? `${Math.max(8, (d.count / max) * 100)}%`
+                          : "4%",
                     }}
                   />
                 </div>

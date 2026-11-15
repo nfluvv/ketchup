@@ -34,7 +34,6 @@ export function usePuzzleFlow({ deckId, cards, onFinish }: UsePuzzleFlowArgs) {
   const current = queue[0]
   const isFinished = cards.length > 0 && queue.length === 0
 
-
   const correctChunks = useMemo(
     () => (current ? toChunks(current.definition) : []),
     [current]
@@ -92,8 +91,17 @@ export function usePuzzleFlow({ deckId, cards, onFinish }: UsePuzzleFlowArgs) {
       setAnswer([])
     },
     [
-      current, answer, queue.length, correctCount, totalAnswered, deckId,
-      onFinish, clearProgress, setTotalAnswered, setCorrectCount, setQueue,
+      current,
+      answer,
+      queue.length,
+      correctCount,
+      totalAnswered,
+      deckId,
+      onFinish,
+      clearProgress,
+      setTotalAnswered,
+      setCorrectCount,
+      setQueue,
     ]
   )
 

@@ -40,7 +40,7 @@ export const getDeckSummaryById = cache(async (deckId: string) => {
 
   return {
     ...rest,
-    author: user
+    author: user,
   }
 })
 
