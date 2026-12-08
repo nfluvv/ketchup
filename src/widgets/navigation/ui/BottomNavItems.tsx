@@ -1,13 +1,13 @@
 "use client"
 
 import { Home, User, PlusCircle, Loader2 } from "lucide-react"
-import { Link, usePathname } from "@/shared/i18n/navigation"
+import { usePathname } from "@/shared/i18n/navigation"
 import { siteConfig } from "@/shared/client/config/site"
 import { cn } from "@/shared/client/lib/utils"
 import { useTranslations } from "next-intl"
 import { useCreateDeck } from "@/features/create-deck/model/useCreateDeck"
 import { haptic } from "@/shared/client/lib/haptic"
-
+import Link from "next/link"
 
 export function BottomNavItems({ isAuthed }: { isAuthed: boolean }) {
   const pathname = usePathname()
