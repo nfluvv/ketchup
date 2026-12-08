@@ -6,7 +6,7 @@ import { Container } from "@/shared/client/ui"
 import { getTier } from "@/entities/study-session/lib/tier"
 import { TierBadge } from "./tier-badge"
 import { useCountUp } from "@/shared/client/hooks/use-count-up"
-import { useHaptics } from "@/shared/client/hooks/use-haptics"
+import { haptic } from "@/shared/client/lib/haptic"
 
 export type FinishStats = { correct: number; total: number }
 
@@ -33,10 +33,13 @@ export function StudyResult({
 
   const celebrate = tier === "S" || tier === "A"
 
-  const { vibrate } = useHaptics()
   useEffect(() => {
-    vibrate(celebrate ? "success" : "light")
-  }, [celebrate, vibrate])
+    if (celebrate) {
+      haptic.notify("success")
+    } else {
+      haptic.impact("light")
+    }
+  }, [celebrate])
 
   return (
     <main className="mx-auto max-w-xl py-10 sm:py-16">

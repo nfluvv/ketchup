@@ -3,7 +3,7 @@
 import { useEffect } from "react"
 import { useRecordStudySession } from "@/entities/study-session/lib/use-record-study-session"
 import { useShake } from "@/shared/client/hooks/use-shake"
-import { useHaptics } from "@/shared/client/hooks/use-haptics"
+import { haptic } from "@/shared/client/lib/haptic"
 import type { FinishStats } from "@/shared/client/types"
 
 type UseGameSessionParams = {
@@ -15,6 +15,8 @@ type UseGameSessionParams = {
   onFinish: (stats: FinishStats) => void
 }
 
+const COMBO_STEP = 3
+
 export function useGameSession({
   deckId,
   isFinished,
@@ -24,11 +26,12 @@ export function useGameSession({
   onFinish,
 }: UseGameSessionParams) {
   const { shaking, trigger: triggerShake } = useShake()
-  const { vibrate } = useHaptics()
   const { reset: resetRecording } = useRecordStudySession(deckId, isFinished)
 
   useEffect(() => {
-    if (timeLeft === 0) triggerShake()
+    if (timeLeft !== 0) return
+    triggerShake()
+    haptic.notify("warning")
   }, [timeLeft, triggerShake])
 
   useEffect(() => {
@@ -38,12 +41,16 @@ export function useGameSession({
   }, [isFinished, correct, total, onFinish, resetRecording])
 
   const registerCorrect = (combo: number) => {
-    vibrate(combo >= 3 && combo % 3 === 0 ? "success" : "light")
+    if (combo >= COMBO_STEP && combo % COMBO_STEP === 0) {
+      haptic.notify("success")
+    } else {
+      haptic.impact("light")
+    }
   }
 
   const registerWrong = () => {
     triggerShake()
-    vibrate("error")
+    haptic.notify("error")
   }
 
   return { shaking, registerCorrect, registerWrong }

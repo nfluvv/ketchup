@@ -6,10 +6,8 @@ import { siteConfig } from "@/shared/client/config/site"
 import { cn } from "@/shared/client/lib/utils"
 import { useTranslations } from "next-intl"
 import { useCreateDeck } from "@/features/create-deck/model/useCreateDeck"
+import { haptic } from "@/shared/client/lib/haptic"
 
-function haptic() {
-  window.Telegram?.WebApp?.HapticFeedback?.selectionChanged()
-}
 
 export function BottomNavItems({ isAuthed }: { isAuthed: boolean }) {
   const pathname = usePathname()
@@ -115,7 +113,7 @@ export function BottomNavItems({ isAuthed }: { isAuthed: boolean }) {
             {item.type === "link" ? (
               <Link
                 href={item.href}
-                onClick={haptic}
+                onClick={() => haptic.selection()}
                 aria-current={active ? "page" : undefined}
                 className={className}
               >
@@ -125,7 +123,7 @@ export function BottomNavItems({ isAuthed }: { isAuthed: boolean }) {
               <button
                 type="button"
                 onClick={() => {
-                  haptic()
+                  haptic.selection()
                   item.onClick()
                 }}
                 disabled={loading}

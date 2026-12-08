@@ -16,6 +16,7 @@ import {
   SettingsRow,
 } from "@/shared/client/ui"
 import { cn } from "@/shared/client/lib/utils"
+import { haptic } from "@/shared/client/lib/haptic"
 
 import { localeLabels } from "../config/locale-labels"
 
@@ -34,7 +35,7 @@ export function LanguageSwitcher() {
       return
     }
 
-    window.Telegram?.WebApp?.HapticFeedback?.selectionChanged()
+    haptic.selection()
 
     startTransition(() => {
       router.replace(
