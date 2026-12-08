@@ -57,7 +57,7 @@ export function BottomNavItems({ isAuthed }: { isAuthed: boolean }) {
         aria-hidden
         className={cn(
           "pointer-events-none absolute top-2 left-0 flex justify-center",
-          "transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)] motion-reduce:transition-none",
+          "transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.34,1.3,0.64,1)] motion-reduce:transition-none",
           activeIndex === -1 ? "opacity-0" : "opacity-100"
         )}
         style={{
